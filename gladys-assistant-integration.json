@@ -4,176 +4,309 @@
   "name": "Zepp (Amazfit)",
   "description": {
     "en": "Zepp and Amazfit watches: steps, heart rate, sleep, battery sent via webhook",
-    "fr": "Intégration Zepp (Amazfit) pour Gladys Assistant.",
-    "de": "Zepp (Amazfit)-Integration für Gladys Assistant.",
-    "es": "Integración de Zepp (Amazfit) para Gladys Assistant."
+    "fr": "Montres Zepp et Amazfit : pas, rythme cardiaque, sommeil, batterie via webhook",
+    "de": "Zepp- und Amazfit-Uhren: Schritte, Puls, Schlaf und Akku per Webhook",
+    "es": "Relojes Zepp y Amazfit: pasos, pulso, sueño y batería mediante webhook"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-zepp-amazfit:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-zepp-amazfit/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The Zepp app on your watch posts its data to a webhook. Link Gladys Plus below, copy the \"watch\" webhook URL into the watch app (zepp2hass), then send data: the watch appears in the Discovery screen.",
+        "fr": "L'app Zepp de votre montre envoie ses données à un webhook. Liez Gladys Plus ci-dessous, copiez l'URL du webhook « watch » dans l'app de la montre (zepp2hass), puis envoyez des données : la montre apparaît dans l'écran Découverte.",
+        "de": "Die Zepp-App deiner Uhr sendet ihre Daten an einen Webhook. Verknüpfe unten Gladys Plus, kopiere die URL des Webhooks „watch“ in die Uhren-App (zepp2hass) und sende Daten: Die Uhr erscheint in der Ansicht Erkennung.",
+        "es": "La app Zepp de tu reloj envía sus datos a un webhook. Vincula Gladys Plus abajo, copia la URL del webhook «watch» en la app del reloj (zepp2hass) y envía datos: el reloj aparece en la pantalla Descubrimiento."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/davidepalleschi/zepp2hass",
+          "label": {
+            "en": "zepp2hass documentation",
+            "fr": "Documentation zepp2hass",
+            "de": "zepp2hass-Dokumentation",
+            "es": "Documentación de zepp2hass"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
+      "key": "low_battery_threshold",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für schwachen Akku (%)",
+        "es": "Umbral de batería baja (%)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Below this level, the \"Battery low\" scene trigger fires once.",
+        "fr": "En dessous de ce niveau, le déclencheur de scène « Batterie faible » part une fois.",
+        "de": "Unterhalb dieses Werts löst der Szenen-Auslöser „Akku schwach“ einmal aus.",
+        "es": "Por debajo de este nivel, el disparador de escena «Batería baja» se activa una vez."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "placeholder": {
+        "en": "e.g. 20",
+        "fr": "ex. 20",
+        "de": "z. B. 20",
+        "es": "p. ej. 20"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "default": 20,
+      "min": 1,
+      "max": 100
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "watch_synced",
+      "label": {
+        "en": "Watch data received",
+        "fr": "Données de montre reçues",
+        "de": "Uhrendaten empfangen",
+        "es": "Datos del reloj recibidos"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A watch just sent new data.",
+        "fr": "Une montre vient d’envoyer de nouvelles données.",
+        "de": "Eine Uhr hat gerade neue Daten gesendet.",
+        "es": "Un reloj acaba de enviar datos nuevos."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Watch",
+            "fr": "Montre",
+            "de": "Uhr",
+            "es": "Reloj"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "steps",
+          "type": "number",
+          "label": {
+            "en": "Steps",
+            "fr": "Pas",
+            "de": "Schritte",
+            "es": "Pasos"
+          }
+        },
+        {
+          "key": "heart_rate",
+          "type": "number",
+          "label": {
+            "en": "Heart rate (bpm)",
+            "fr": "Rythme cardiaque (bpm)",
+            "de": "Puls (bpm)",
+            "es": "Pulso (lpm)"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Akku (%)",
+            "es": "Batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "label": {
+        "en": "Watch battery low",
+        "fr": "Batterie de montre faible",
+        "de": "Uhr-Akku schwach",
+        "es": "Batería del reloj baja"
+      },
+      "description": {
+        "en": "A watch battery dropped below the threshold.",
+        "fr": "La batterie d’une montre est passée sous le seuil.",
+        "de": "Der Akku einer Uhr ist unter die Schwelle gefallen.",
+        "es": "La batería de un reloj bajó del umbral."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Watch",
+            "fr": "Montre",
+            "de": "Uhr",
+            "es": "Reloj"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Akku (%)",
+            "es": "Batería (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_watch_data",
+      "label": {
+        "en": "Read the watch data",
+        "fr": "Lire les données de la montre",
+        "de": "Uhrendaten lesen",
+        "es": "Leer los datos del reloj"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Get the last values a watch sent.",
+        "fr": "Récupère les dernières valeurs envoyées par une montre.",
+        "de": "Holt die zuletzt von einer Uhr gesendeten Werte.",
+        "es": "Obtiene los últimos valores enviados por un reloj."
+      },
+      "timeout_seconds": 10,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Watch",
+            "fr": "Montre",
+            "de": "Uhr",
+            "es": "Reloj"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Akku (%)",
+            "es": "Batería (%)"
+          }
+        },
+        {
+          "key": "steps",
+          "type": "number",
+          "label": {
+            "en": "Steps",
+            "fr": "Pas",
+            "de": "Schritte",
+            "es": "Pasos"
+          }
+        },
+        {
+          "key": "heart_rate",
+          "type": "number",
+          "label": {
+            "en": "Heart rate (bpm)",
+            "fr": "Rythme cardiaque (bpm)",
+            "de": "Puls (bpm)",
+            "es": "Pulso (lpm)"
+          }
+        },
+        {
+          "key": "sleep_minutes",
+          "type": "number",
+          "label": {
+            "en": "Sleep (min)",
+            "fr": "Sommeil (min)",
+            "de": "Schlaf (Min.)",
+            "es": "Sueño (min)"
+          }
+        },
+        {
+          "key": "calories",
+          "type": "number",
+          "label": {
+            "en": "Calories",
+            "fr": "Calories",
+            "de": "Kalorien",
+            "es": "Calorías"
+          }
+        },
+        {
+          "key": "received",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Data received",
+            "fr": "Données reçues",
+            "de": "Daten empfangen",
+            "es": "Datos recibidos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "watch_status",
+      "label": {
+        "en": "Watch",
+        "fr": "Montre",
+        "de": "Uhr",
+        "es": "Reloj"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Heart rate, steps, sleep and battery of a watch.",
+        "fr": "Rythme cardiaque, pas, sommeil et batterie d’une montre.",
+        "de": "Puls, Schritte, Schlaf und Akku einer Uhr.",
+        "es": "Pulso, pasos, sueño y batería de un reloj."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 15,
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Watch",
+            "fr": "Montre",
+            "de": "Uhr",
+            "es": "Reloj"
+          }
+        }
+      ]
+    }
+  ],
+  "webhooks": [
+    {
+      "key": "watch",
+      "label": {
+        "en": "Watch data",
+        "fr": "Données de la montre",
+        "de": "Uhrendaten",
+        "es": "Datos del reloj"
+      },
+      "mode": "fire_and_forget"
     }
   ]
 }
